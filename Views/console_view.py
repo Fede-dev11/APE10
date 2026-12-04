@@ -1,4 +1,5 @@
 from Controller.controller import SimulationOutput
+from Service.acceptance_rejection import AcceptanceRateResult
 
 
 class ConsoleView:
@@ -39,3 +40,11 @@ class ConsoleView:
             print(row)
 
         print(border)
+
+    def render_acceptance_rates(self, results: list[AcceptanceRateResult]) -> None:
+        print("\n=== TASAS DE ACEPTACIÓN ===")
+        for res in results:
+            print(
+                f"{res.distribution_name}: eficiencia teórica {res.theoretical_efficiency_pct:.2f} % | "
+                f"experimental {res.experimental_efficiency_pct:.2f} %"
+            )

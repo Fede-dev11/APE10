@@ -18,3 +18,4 @@ class Escenario:
             "normal": {"mu": 10.0, "sigma": 1.0},
         }
     )
+    acceptance_distributions: tuple[str, ...] = ("triangular", "beta", "johnson")
