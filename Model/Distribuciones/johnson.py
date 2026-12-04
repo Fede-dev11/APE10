@@ -14,13 +14,12 @@ class JohnsonDistribution(Distribution):
     Por defecto, a=0.5 introduce asimetría y b=1.0 fija la forma.
     """
 
-    def __init__(self, a: float = 0.5, b: float = 1.0, semilla: int = 42) -> None:
+    def __init__(self, a: float = 0.5, b: float = 1.0) -> None:
         if not np.isfinite(a) or not np.isfinite(b) or b <= 0:
             raise ValueError("a debe ser finito y b debe ser finito y positivo")
         self.a = a
         self.b = b
         self.distribucion = johnsonsb(a, b)
-        self.rng = np.random.default_rng(semilla)
         self.tasa_aceptacion = None
 
     @property
@@ -39,21 +38,22 @@ class JohnsonDistribution(Distribution):
     def theoretical_variance(self) -> float:
         return float(self.distribucion.var())
 
-    def generar(self, cantidad: int = 10_000) -> np.ndarray:
+    def generar(self, cantidad: int = 10_000, semilla: int = 42) -> np.ndarray:
         """Genera muestras por aceptación-rechazo y guarda la tasa observada."""
         cantidad = index(cantidad)
         if cantidad < 1:
             raise ValueError("La cantidad de muestras debe ser positiva")
 
+        rng = np.random.default_rng(semilla)
         normales = []
         intentos = 0
         constante_normal = 1 / sqrt(2 * pi)
         while len(normales) < cantidad:
-            z = self.rng.laplace()
+            z = rng.laplace()
             intentos += 1
             # Propuesta Laplace(0, 1) y envolvente 2: aceptación teórica del 50 %.
             probabilidad = constante_normal * exp(abs(z) - z**2 / 2)
-            if self.rng.random() < probabilidad:
+            if rng.random() < probabilidad:
                 normales.append(z)
 
         self.tasa_aceptacion = cantidad / intentos

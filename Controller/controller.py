@@ -27,12 +27,12 @@ class SimulationController:
 
     def run(self) -> list[SimulationOutput]:
         outputs: list[SimulationOutput] = []
-        for name, params in self._escenario.distributions.items():
+        for idx, (name, params) in enumerate(self._escenario.distributions.items()):
             distribution = DistributionFactory.create(name, params)
             samples = self._generator.generate(
                 distribution,
                 self._escenario.n,
-                self._escenario.seed,
+                self._escenario.seed + idx,
             )
             stats = self._statistics_service.evaluate(distribution, samples)
             outputs.append(

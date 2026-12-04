@@ -10,4 +10,5 @@ class TInverseGenerator(GeneratorStrategy):
         rng = np.random.default_rng(seed)
         k = distribution.uniforms_per_sample()
         u = rng.random(n) if k == 1 else rng.random((n, k))
+        u = np.clip(u, 1e-12, 1.0 - 1e-12)
         return distribution.inverse_transform(u)
